@@ -1,0 +1,56 @@
+{
+  "name": "dsh-qq-vision",
+  "version": "0.1.0",
+  "description": "QQ 识图插件：把 QQ 聊天里收到的图片交给便宜视觉模型转成简短文字，省 token；支持多个 QQAI 各自独立的群聊/私聊识图开关，开关指令可自定义。",
+  "type": "module",
+  "main": "./index.js",
+  "exports": {
+    ".": "./index.js",
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "src",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "docs",
+    "icon.svg",
+    "README.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "deepseek-harness",
+    "dsh",
+    "dsh-plugin",
+    "qq",
+    "vision",
+    "ocr",
+    "image",
+    "识图",
+    "onebot"
+  ],
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0",
+    "dsh": ">=0.2.0"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/cordis": ">=4.0.1",
+    "@deepseek-ai/schemastery": ">=3.18.1"
+  },
+  "peerDependenciesMeta": {
+    "@deepseek-ai/cordis": {
+      "optional": false
+    },
+    "@deepseek-ai/schemastery": {
+      "optional": false
+    }
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}

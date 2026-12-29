@@ -1,0 +1,44 @@
+# dsh-qq-vision bundle patch
+#
+# 这是「QQ 识图」独立插件。它不自己连 NapCat，而是以 Cordis 服务 `qqVision`
+# 的形式暴露给 dsh-qq-onebot（或任何 OneBot 接入层）调用：收到图片 → 便宜视觉模型
+# 转成简短文字 → 注入给主模型，省 token；开关按 selfId（每个 QQAI）单独落盘。
+#
+# 安装后本插件默认「只加载、不接任何机器人」，直到接入层显式调用它为止，
+# 所以装进现有 profile 是安全的（不会抢 NapCat 的 WebSocket）。
+#
+# 这里只写最常用的覆盖项；完整默认见 src/schema.js。改默认值时记得两边一起改。
+
+- insert:
+    - id: dsh-qq-vision
+      # 必须等于 package.json 的 name。
+      name: 'dsh-qq-vision'
+      config:
+        backend:
+          baseUrl: 'https://api.siliconflow.cn/v1/chat/completions'
+          model: 'Qwen/Qwen3-VL-32B-Instruct'
+          apiKey: ''
+          maxTokens: 512
+          timeoutMs: 60000
+        maxImages: 3
+        defaults:
+          groupEnabled: false
+          privateEnabled: true
+        # 登记的 QQAI 清单：每条一个 QQ 号或官方机器人 AppID。
+        # 不登记也能用（按全局 defaults），登记后可逐个设默认开关 + 显示名。
+        bots: []
+        # bots:
+        #   - id: '1234567890'    # QQ 号（OneBot / NapCat）
+        #     kind: onebot
+        #     name: 小明
+        #     privateEnabled: true
+        #   - id: '1024xxxx'      # 官方机器人 AppID
+        #     kind: official
+        #     name: 官方机器人
+        commands:
+          enable: ['开识图', '开启识图', '看图']
+          disable: ['关识图', '关闭识图', '不看了']
+          enableAll: ['全开识图', '开全部识图']
+          disableAll: ['全关识图', '关全部识图']
+          status: ['识图状态', '看识图状态']
+          requireOwner: true

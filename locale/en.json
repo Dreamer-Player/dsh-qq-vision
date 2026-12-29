@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "QQ image recognition",
+    "description": "Turns images sent in QQ chats into concise text via a cheap vision model, cutting token cost. Each bot gets independent group/private toggles and customizable commands. Ships as a Cordis service for dsh-qq-onebot.",
+    "detail": "docs/DETAIL.md"
+  }
+}

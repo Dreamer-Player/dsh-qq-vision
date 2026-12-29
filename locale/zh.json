@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "QQ 识图",
+    "description": "把 QQ 聊天里收到的图片交给便宜视觉模型转成简短文字，省 token；支持多个 QQAI 各自独立的群聊/私聊识图开关，开关指令可自定义。以 Cordis 服务形式提供给 dsh-qq-onebot 调用。",
+    "detail": "docs/DETAIL.md"
+  }
+}

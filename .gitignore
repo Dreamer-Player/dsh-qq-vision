@@ -1,0 +1,8 @@
+# 依赖与临时文件不入库
+node_modules/
+test-state/
+
+# 系统/编辑器垃圾文件
+.DS_Store
+Thumbs.db
+*.log
