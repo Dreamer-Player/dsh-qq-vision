@@ -1,7 +1,7 @@
 {
   "name": "dsh-qq-vision",
   "version": "0.1.0",
-  "description": "QQ 识图插件：把 QQ 聊天里收到的图片交给便宜视觉模型转成简短文字，省 token；支持多个 QQAI 各自独立的群聊/私聊识图开关，开关指令可自定义。",
+  "description": "QQ 识图插件：把 QQ 聊天里收到的图片交给便宜视觉模型转成简短文字，省 token；支持多个 QQAI 各自独立的群聊/私聊识图开关，开关指令可自定义。QQ image recognition plugin for DeepSeek Harness.",
   "type": "module",
   "main": "./index.js",
   "exports": {
@@ -32,6 +32,18 @@
     "onebot"
   ],
   "license": "MIT",
+  "author": "Dreamer-Player",
+  "homepage": "https://github.com/Dreamer-Player/dsh-qq-vision#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Dreamer-Player/dsh-qq-vision.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Dreamer-Player/dsh-qq-vision/issues"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
   "engines": {
     "node": ">=18.0.0",
     "dsh": ">=0.2.0"
