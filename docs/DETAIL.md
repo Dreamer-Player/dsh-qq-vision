@@ -5,7 +5,8 @@
 ## 它提供什么
 
 - 一个 Cordis 服务 `qqVision`，供 `dsh-qq-onebot`（或任何 OneBot 接入层）注入调用。
-- 一份可登记的 **QQAI 清单**：每条填一个 QQ 号（NapCat/OneBot）或官方机器人 AppID，可带名字和各自的默认开关（`bots` 配置）。
+- 一个**侧栏面板**（左侧栏「QQ 识图」，设置页也有入口）：可视化填写 QQAI 账号、开关指令、默认开关和视觉模型，保存后热加载。
+- 一份可登记的 **QQAI 清单**：每条填一个 QQ 号（NapCat/OneBot）或官方机器人 AppID，可带名字和各自的默认开关（`bots` 配置 / 面板里填）。
 - 每个 QQAI（按 `botId`）一份独立开关状态，落盘到 `~/.dsh/dsh-qq-vision/<botId>.json`。
 - 群聊、私聊分开开关：群聊有「总开关 + 按群覆盖」，私聊有独立开关。
 - 开关指令可自定义（见配置 `commands`）。
@@ -29,6 +30,7 @@
 - `backend.maxTokens`：视觉模型输出上限，越小越省。
 - `defaults.groupEnabled`（默认 `false`）/ `defaults.privateEnabled`（默认 `true`）。
 - `commands.*`：五组触发指令，改配置即可自定义。
+- 面板里保存的项写入 `~/.dsh/dsh-qq-vision/settings.json`，覆盖 cordis 配置里的同名项。
 
 ## 限制
 

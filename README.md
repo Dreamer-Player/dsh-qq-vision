@@ -27,9 +27,19 @@ dsh plugin --profile desktop add "D:\path\to\dsh-qq-vision"
 
 安装后它在 **设置 → 插件** 里可见，但**不会自动接任何机器人**（默认只是加载、挂好服务），所以装进现有 profile 是安全的。
 
+## 侧栏面板（可视化配置）
+
+装好并启用后，**左侧栏会出现「QQ 识图」图标**（设置页里也有入口）。点开可以：
+
+- **QQAI 账号**：添加 / 删除账号，每条填 **QQ 号** 或 **官方机器人 AppID**、类型、名字，以及该账号自己的群聊 / 私聊默认开关；
+- **开关指令**：五组触发词（开 / 关 / 全开 / 全关 / 状态）+「只有主人能改」；
+- **默认开关 / 视觉模型**：群聊私聊默认、`maxImages`、模型接口、模型名、API Key、`maxTokens`、超时、提示词。
+
+点 **保存** 后立即热加载，不用重启宿主。面板保存的内容落在 `~/.dsh/dsh-qq-vision/settings.json`，**覆盖** cordis 配置里的同名项。
+
 ## 配置
 
-全部项见 `cordis.patch.yml` 与 `src/schema.js`，常用几项：
+配置分两层：cordis 配置（`cordis.patch.yml`，默认值）+ `settings.json`（面板里保存的覆盖）。全部项见 `cordis.patch.yml` 与 `src/schema.js`，常用几项：
 
 | 键 | 默认 | 说明 |
 | --- | --- | --- |
@@ -133,11 +143,13 @@ if (reply) { await send(record, reply); return true }
 
 | 文件 | 作用 |
 | --- | --- |
-| `index.js` | Host 插件入口：注册 Config、挂 `qqVision` 服务 |
+| `index.js` | Host 插件入口：注册 Config、挂 `qqVision` 服务、面板 HTTP 接口 |
+| `client.js` | 浏览器端：侧栏图标 + 配置面板（React） |
 | `src/vision.js` | 核心工厂 `createQqVision`（可脱离 DSH 直接 import） |
 | `src/backend.js` | 视觉模型调用（http / base64:// / data: / 本地路径） |
 | `src/state.js` | 按 botId 的开关状态落盘 |
 | `src/bots.js` | QQAI 清单（QQ 号 / 官方 AppID）的归一化与查找 |
+| `src/store.js` | 面板设置存储（`settings.json`）与配置合并 |
 | `src/commands.js` | 指令匹配 |
 | `src/schema.js` | Config schema |
 | `src/defaults.js` | 默认配置与提示词 |
